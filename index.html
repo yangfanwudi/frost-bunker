@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-CN" style="background:#0f172a;">
+<html lang="zh-CN" data-lang="zh-CN" style="background:#0f172a;">
   <head>
     <meta charset="UTF-8" />
-    <!-- 移动端 viewport：禁止缩放（tap 挖煤防误触双击缩放），viewport-fit=cover 适配刘海屏 -->
+    <!-- 移动端 viewport：允许捏合缩放（WCAG 1.4.4，Lighthouse meta-viewport 审计），
+         点击挖煤的防误触双击缩放改由 touch-action:manipulation 承担（App/BunkerFloor 可点区）；
+         viewport-fit=cover 适配刘海屏 -->
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="theme-color" content="#0f172a" />
     <title>极寒掩体：资本家挂机录</title>
+    <meta name="description" content="暗黑蒸汽朋克×极寒末日的纯前端 H5 挂机放置游戏：靠蒸汽煤矿、市民税金与蒸汽机器人让基地在无尽寒冬里运转、向下深挖——并盯紧压榨出来的每一分钱背后的不满值。" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="极寒掩体：资本家挂机录" />
     <meta property="og:title" content="极寒掩体：资本家挂机录" />
@@ -25,13 +28,17 @@
     <meta name="twitter:description" content="暗黑蒸汽朋克×极寒末日的纯前端 H5 挂机放置游戏：靠蒸汽煤矿、市民税金与蒸汽机器人让基地在无尽寒冬里运转、向下深挖——并盯紧压榨出来的每一分钱背后的不满值。" />
     <meta name="twitter:image" content="https://frost.vocabfan.online/og-cover.jpg" />
     <link rel="canonical" href="https://frost.vocabfan.online/" />
-    <!-- 美术素材：keylinkclub gpt-image-2.5-flare 生成（原始大图备份在 docs/art-*-original-*.png） -->
-    <link rel="icon" type="image/png" href="./art/icon-512.png" />
-    <link rel="apple-touch-icon" href="./art/icon-512.png" />
+    <!-- 美术素材：keylinkclub gpt-image-2.5-flare 生成（原始大图备份在 docs/art-*-original-*.png）；
+         2026-12 审计修复：favicon/appletouch 用量化小图（4KB/21KB），页面 <img> 用 WebP，
+         渲染页可见来源声明在 App.vue 站点页脚 -->
+    <link rel="icon" type="image/png" href="./art/icon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./art/icon-180.png" />
+    <!-- 2026-12 改版：桌面 ≥900px 冻土夜景氛围层预加载（media 匹配才发起请求，<900px 不加载） -->
+    <link rel="preload" as="image" href="./art/backdrop-frost-night.webp" media="(min-width: 900px)" />
     <!-- 防白闪：CSS 加载前先由内联样式压住暗底（#0f172a，BUILD_SPEC 3.7 全局背景色） -->
     <style>html,body{margin:0;padding:0;background:#0f172a;}</style>
-    <script type="module" crossorigin src="./assets/index-BZMmFmoM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-fzF6jOtD.css">
+    <script type="module" crossorigin src="./assets/index-DMy1Cjsc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFvZbPUZ.css">
   </head>
   <body>
     <!-- 唯一挂载点：main.js → createApp(App).mount('#app')（BUILD_SPEC 3.0 / 4.1） -->
